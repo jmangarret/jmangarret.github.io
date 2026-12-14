@@ -6,9 +6,9 @@
     throw new Error("SITE_CONFIG is required to initialize the site.");
   }
 
-  const whatsappUrl = `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(config.whatsappMessage)}`;
   document.querySelectorAll("[data-whatsapp]").forEach((link) => {
-    link.href = whatsappUrl;
+    const message = link.dataset.whatsappMessage || config.whatsappMessage;
+    link.href = `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}`;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
   });
